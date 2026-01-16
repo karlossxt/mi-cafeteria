@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma & Grano - Café de Especialidad</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconos -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Fuente elegante (Serif) para dar toque premium -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&display=swap');
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        body { font-family: 'Lato', sans-serif; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <!-- 1. NAVBAR TRANSPARENTE -->
+    <nav class="absolute w-full z-20 top-0 px-6 py-4 flex justify-between items-center text-white">
+        <div class="text-2xl font-bold tracking-widest flex items-center gap-2">
+            <i class="fa-solid fa-mug-hot"></i> AROMA
+        </div>
+        <div class="hidden md:flex space-x-8 font-semibold text-sm tracking-wide">
+            <a href="#inicio" class="hover:text-amber-400 transition">INICIO</a>
+            <a href="#menu" class="hover:text-amber-400 transition">MENÚ</a>
+            <a href="#nosotros" class="hover:text-amber-400 transition">NOSOTROS</a>
+        </div>
+        <a href="#ubicacion" class="bg-amber-600 hover:bg-amber-700 text-white px-5 py-2 rounded-full font-bold transition shadow-lg">
+            Visítanos
+        </a>
+    </nav>
+
+    <!-- 2. HERO SECTION (La primera impresión) -->
+    <header id="inicio" class="relative h-screen flex items-center justify-center bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1600&q=80');">
+        <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+        <div class="relative z-10 text-center text-white px-4">
+            <p class="text-amber-400 font-bold tracking-[0.2em] mb-4 uppercase text-sm">Desde 1998</p>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">El Arte del<br>Buen Café</h1>
+            <p class="text-lg md:text-xl text-stone-200 mb-8 max-w-2xl mx-auto">Granos seleccionados artesanalmente y tostados a la perfección para despertar tus sentidos.</p>
+            <a href="#menu" class="border-2 border-amber-500 text-amber-500 hover:bg-amber-500 hover:text-white px-8 py-3 rounded text-lg font-bold transition duration-300">
+                Ver Menú
+            </a>
+        </div>
+    </header>
+
+    <!-- 3. MENÚ INTERACTIVO -->
+    <section id="menu" class="py-20 container mx-auto px-6">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-stone-900 mb-4">Nuestro Menú</h2>
+            <div class="w-24 h-1 bg-amber-600 mx-auto"></div>
+        </div>
+
+        <!-- Pestañas de Categoría -->
+        <div class="flex justify-center space-x-4 mb-10">
+            <button onclick="filtrarMenu('cafe')" class="cat-btn active px-6 py-2 rounded-full border border-stone-300 hover:border-amber-600 hover:text-amber-600 transition focus:outline-none bg-stone-800 text-white" data-cat="cafe">
+                Cafés
+            </button>
+            <button onclick="filtrarMenu('frio')" class="cat-btn px-6 py-2 rounded-full border border-stone-300 hover:border-amber-600 hover:text-amber-600 transition focus:outline-none" data-cat="frio">
+                Bebidas Frías
+            </button>
+            <button onclick="filtrarMenu('postre')" class="cat-btn px-6 py-2 rounded-full border border-stone-300 hover:border-amber-600 hover:text-amber-600 transition focus:outline-none" data-cat="postre">
+                Postres
+            </button>
+        </div>
+
+        <!-- Grid de Productos -->
+        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-x-12 gap-y-8 max-w-5xl mx-auto">
+            <!-- Se llena con JS -->
+        </div>
+    </section>
+
+    <!-- 4. SECCIÓN DESTACADA (Banner) -->
+    <section class="bg-stone-900 text-white py-20">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="Granos de café" class="rounded-lg shadow-2xl rotate-3 hover:rotate-0 transition duration-500">
+            </div>
+            <div class="md:w-1/2 space-y-6">
+                <h3 class="text-amber-500 font-bold uppercase tracking-widest">Nuestra Promesa</h3>
+                <h2 class="text-4xl font-bold">Del Grano a tu Taza</h2>
+                <p class="text-stone-400 leading-relaxed">
+                    Trabajamos directamente con agricultores locales en Veracruz y Chiapas para asegurar un comercio justo y la calidad más alta. Cada taza cuenta una historia de tradición y esfuerzo.
+                </p>
+                <ul class="space-y-2">
+                    <li class="flex items-center"><i class="fa-solid fa-check text-amber-500 mr-3"></i> Tostado diario en casa</li>
+                    <li class="flex items-center"><i class="fa-solid fa-check text-amber-500 mr-3"></i> Leches orgánicas y vegetales</li>
+                    <li class="flex items-center"><i class="fa-solid fa-check text-amber-500 mr-3"></i> Ambiente Pet Friendly</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FOOTER / UBICACIÓN -->
+    <footer id="ubicacion" class="bg-stone-950 text-stone-400 py-12 border-t border-stone-800">
+        <div class="container mx-auto px-6 grid md:grid-cols-3 gap-8 text-center md:text-left">
+            <div>
+                <h4 class="text-white text-xl font-bold mb-4 font-serif">Aroma & Grano</h4>
+                <p class="text-sm">El mejor lugar para empezar tu día o tomar un descanso en la tarde.</p>
+            </div>
+            <div>
+                <h4 class="text-white text-lg font-bold mb-4">Horarios</h4>
+                <p class="mb-1">Lun - Vie: 7:00 AM - 9:00 PM</p>
+                <p>Sab - Dom: 8:00 AM - 10:00 PM</p>
+            </div>
+            <div>
+                <h4 class="text-white text-lg font-bold mb-4">Contacto</h4>
+                <p class="mb-1"><i class="fa-solid fa-location-dot mr-2"></i> Av. Reforma 123, CDMX</p>
+                <div class="flex justify-center md:justify-start gap-4 mt-4">
+                    <a href="#" class="hover:text-white"><i class="fa-brands fa-instagram text-xl"></i></a>
+                    <a href="#" class="hover:text-white"><i class="fa-brands fa-facebook text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGICA JAVASCRIPT -->
+    <script>
+        // 1. Base de datos del Menú
+        const menuItems = [
+            { id: 1, nombre: "Espresso Doble", desc: "Intenso y puro, notas de chocolate.", precio: 45, cat: "cafe", img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=200&q=80" },
+            { id: 2, nombre: "Cappuccino Italiano", desc: "Espresso, leche vaporizada y espuma.", precio: 65, cat: "cafe", img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=200&q=80" },
+            { id: 3, nombre: "Latte Caramelo", desc: "Suave leche con jarabe artesanal.", precio: 75, cat: "cafe", img: "https://images.unsplash.com/photo-1593443320739-97f3827ace2a?auto=format&fit=crop&w=200&q=80" },
+            { id: 4, nombre: "Cold Brew", desc: "Infusión en frío por 18 horas.", precio: 60, cat: "frio", img: "https://images.unsplash.com/photo-1517701604599-bb29b5c5090c?auto=format&fit=crop&w=200&q=80" },
+            { id: 5, nombre: "Frappé Mocha", desc: "Hielo, chocolate y café mezclados.", precio: 80, cat: "frio", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=200&q=80" },
+            { id: 6, nombre: "Cheesecake de Frutos", desc: "Receta casera con mermelada natural.", precio: 95, cat: "postre", img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=200&q=80" },
+            { id: 7, nombre: "Croissant de Almendra", desc: "Horneado cada mañana.", precio: 55, cat: "postre", img: "https://images.unsplash.com/photo-1555507036-ab1f40388085?auto=format&fit=crop&w=200&q=80" },
+            { id: 8, nombre: "Tarta de Chocolate", desc: "Chocolate belga 70% cacao.", precio: 85, cat: "postre", img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=200&q=80" }
+        ];
+
+        const grid = document.getElementById('menu-grid');
+        const botones = document.querySelectorAll('.cat-btn');
+
+        // 2. Función para renderizar
+        function renderizar(lista) {
+            grid.innerHTML = '';
+            lista.forEach(item => {
+                const html = `
+                    <div class="flex items-center p-4 bg-white rounded-lg shadow-sm hover:shadow-md transition border border-stone-100">
+                        <img src="${item.img}" alt="${item.nombre}" class="w-20 h-20 rounded-full object-cover border-2 border-stone-200">
+                        <div class="ml-4 flex-1">
+                            <div class="flex justify-between items-center mb-1">
+                                <h3 class="font-bold text-lg font-serif text-stone-800">${item.nombre}</h3>
+                                <span class="text-amber-700 font-bold">$${item.precio}</span>
+                            </div>
+                            <p class="text-sm text-stone-500 leading-tight">${item.desc}</p>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += html;
+            });
+        }
+
+        // 3. Función de filtrado
+        function filtrarMenu(categoria) {
+            // Filtrar datos
+            const filtrados = menuItems.filter(item => item.cat === categoria);
+            renderizar(filtrados);
+
+            // Actualizar estilo de botones (Visual feedback)
+            botones.forEach(btn => {
+                if(btn.dataset.cat === categoria) {
+                    btn.classList.add('bg-stone-800', 'text-white');
+                    btn.classList.remove('text-stone-600');
+                } else {
+                    btn.classList.remove('bg-stone-800', 'text-white');
+                    btn.classList.add('text-stone-600');
+                }
+            });
+        }
+
+        // Iniciar con café
+        filtrarMenu('cafe');
+
+    </script>
+</body>
+</html>
